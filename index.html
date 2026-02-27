@@ -1,411 +1,713 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width-device">
-    <title>ibrahim's shop</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-            background-color: #f5f5f5;
-        }
-        
-    
-        .nav-1 {
-            background-color: white;
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        
-        .nav-1 a {
-            text-decoration: none;
-            color: #333;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-        }
-        
-        nav a:hover {
-            color: #666;
-        }
-        
-        .nav-1 button {
-            padding: 8px 16px;
-            border: 1px solid #ddd;
-            background-color: white;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        
-        .nav-1 button:hover {
-            background-color: #f8f8f8;
-        }
-        
-        .nav-1 input {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 14px;
-            width: 300px;
-        }
-        
-        .nav-1 input:focus {
-            outline: none;
-            border-color: #999;
-        }
-        
-        .icon-buttons {
-            margin-left: auto;
-            display: flex;
-            gap: 10px;
-        }
-        
-        .icon-btn {
-            width: 40px;
-            height: 40px;
-            border: 1px solid #ddd;
-            background-color: white;
-            border-radius: 4px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-        }
-        
-        .icon-btn:hover {
-            background-color: #f8f8f8;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SetupGame — Gaming Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #dc3545;
+      --red-dim: rgba(220,53,69,0.18);
+      --red-glow: rgba(220,53,69,0.35);
+      --bg: #0c0d10;
+      --bg2: #13151a;
+      --bg3: #1a1d24;
+      --bg4: #22262f;
+      --border: rgba(255,255,255,0.07);
+      --text: #e8eaf0;
+      --muted: #6b7585;
+      --green: #22c55e;
+      --font: 'Inter', sans-serif;
+      --display: 'Rajdhani', sans-serif;
+    }
 
-    
-        .nav-2 {
-            background-color: white;
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            margin-bottom: 30px;
-        }
-        
-        .nav-2 a {
-            text-decoration: none;
-            color: #333;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-            margin-left: 20px;
-        }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-        
-        .products-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-            padding: 20px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
 
-       
-        .product-card {
-            background-color: white;
-            border: 3px solid #dc3545;
-            border-radius: 20px;
-            padding: 15px;
-            position: relative;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
 
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
-        }
+    /* ── TOPBAR ── */
+    .topbar {
+      background: var(--red);
+      text-align: center;
+      padding: 8px;
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
 
-        .promo-badge {
-            position: absolute;
-            top: 0;
-            left: 15px;
-            background-color: #dc3545;
-            border: none;
-            cursor: pointer;
-            padding: 8px 20px;
-            color: white;
-            font-weight: bold;
-            clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
-            z-index: 10;
-            font-size: 14px;
-        }
+    /* ── NAV 1 ── */
+    .nav-wrap { background: var(--bg2); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 200; }
+    .nav-1 {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 700;
+      color: white;
+      white-space: nowrap;
+      margin-right: 8px;
+      letter-spacing: 1px;
+    }
+    .brand span { color: var(--red); }
+    .nav-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+    .nav-chip:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+    .nav-chip.accent { border-color: rgba(220,53,69,0.4); color: #f08088; }
+    .nav-chip.accent:hover { background: var(--red-dim); }
+    .search-wrap {
+      flex: 1;
+      max-width: 480px;
+      position: relative;
+      margin: 0 8px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 18px 10px 42px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-wrap input::placeholder { color: var(--muted); }
+    .search-wrap input:focus { border-color: var(--red); }
+    .search-wrap .si { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 15px; }
+    .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 38px; height: 38px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 17px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+    .icon-btn:hover { background: var(--bg4); border-color: rgba(255,255,255,0.2); }
+    .cart-btn {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--red);
+      border: none;
+      color: white;
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 9px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s, box-shadow 0.2s;
+    }
+    .cart-btn:hover { opacity: 0.85; box-shadow: 0 0 18px var(--red-glow); }
 
-        .promo-badge:hover {
-            opacity: 0.9;
-        }
+    /* ── NAV 2 ── */
+    .nav-2 { background: var(--bg3); border-bottom: 1px solid var(--border); }
+    .nav-2-inner {
+      max-width: 1440px; margin: 0 auto;
+      padding: 0 28px;
+      display: flex; align-items: center; overflow-x: auto;
+    }
+    .nav-2-inner::-webkit-scrollbar { display: none; }
+    .nav-2-inner a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 13px 16px;
+      white-space: nowrap;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-2-inner a::after {
+      content: '';
+      position: absolute; bottom: 0; left: 50%; right: 50%;
+      height: 2px; background: var(--red);
+      transition: left 0.2s, right 0.2s;
+    }
+    .nav-2-inner a:hover { color: white; }
+    .nav-2-inner a:hover::after { left: 0; right: 0; }
 
-        .product-image {
-            width: 100%;
-            height: auto;
-            border-radius: 15px;
-            margin-top: 10px;
-            margin-bottom: 15px;
-        }
+    /* ── HERO BANNER ── */
+    .hero {
+      max-width: 1440px; margin: 36px auto 0; padding: 0 28px;
+    }
+    .hero-inner {
+      background: linear-gradient(120deg, #100508 0%, var(--bg3) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 56px 60px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero-inner::before {
+      content: '';
+      position: absolute; top: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(220,53,69,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-inner::after {
+      content: 'GAME';
+      position: absolute;
+      right: 40px; top: 50%; transform: translateY(-50%);
+      font-family: var(--display);
+      font-size: 180px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.025);
+      letter-spacing: -5px;
+      pointer-events: none;
+      user-select: none;
+    }
+    .hero-text { position: relative; z-index: 2; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--red-dim);
+      border: 1px solid rgba(220,53,69,0.3);
+      color: #f08088;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-family: var(--display);
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+    .hero-title span { color: var(--red); }
+    .hero-sub { color: var(--muted); font-size: 15px; line-height: 1.7; max-width: 420px; margin-bottom: 30px; }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--red); color: white; border: none;
+      font-family: var(--display); font-size: 16px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 14px 36px; border-radius: 10px; cursor: pointer;
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+    .hero-cta:hover { box-shadow: 0 0 32px var(--red-glow); transform: translateY(-2px); }
+    .hero-stats {
+      display: flex; gap: 36px; position: relative; z-index: 2;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-num { font-family: var(--display); font-size: 36px; font-weight: 700; color: var(--red); }
+    .hero-stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
 
-        
-        .product-category {
-            color: #dc3545;
-            font-size: 12px;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
+    /* ── SECTION ── */
+    .section { max-width: 1440px; margin: 56px auto 0; padding: 0 28px; }
+    .section-hd {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px;
+    }
+    .section-hd-left { display: flex; align-items: center; gap: 14px; }
+    .section-hd-bar { width: 4px; height: 26px; background: var(--red); border-radius: 2px; }
+    .section-hd-title { font-family: var(--display); font-size: 24px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .section-hd-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .btn-outline {
+      background: transparent; border: 1px solid var(--red);
+      color: var(--red); font-family: var(--display); font-size: 13px;
+      font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 8px 20px; border-radius: 7px; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--red); color: white; }
 
-        .product-title {
-            font-size: 14px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 12px;
-            line-height: 1.4;
-            min-height: 40px;
-        }
+    /* ── FILTER BAR ── */
+    .filter-bar { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--bg3); border: 1px solid var(--border);
+      color: var(--muted); font-family: var(--font); font-size: 12px;
+      font-weight: 500; padding: 7px 16px; border-radius: 100px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--red); border-color: var(--red); color: white; }
 
-       
-        .price-section {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: 10px;
-        }
+    /* ── PRODUCT GRID ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .product-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(220,53,69,0.5);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 24px var(--red-glow);
+    }
+    .product-img-wrap {
+      background: white;
+      aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img-wrap img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.4s; }
+    .product-card:hover .product-img-wrap img { transform: scale(1.04); }
+    .promo-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--red); color: white;
+      font-family: var(--display); font-size: 12px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 6px;
+      z-index: 5;
+    }
+    .wishlist-btn {
+      position: absolute; top: 12px; right: 12px;
+      width: 34px; height: 34px;
+      background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
+      color: white; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 5;
+      transition: background 0.2s;
+    }
+    .wishlist-btn:hover { background: rgba(220,53,69,0.7); }
+    .product-body { padding: 18px; }
+    .product-cat {
+      font-size: 11px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--red); margin-bottom: 6px;
+    }
+    .product-name {
+      font-size: 13px; font-weight: 600; color: var(--text);
+      line-height: 1.5; margin-bottom: 14px; min-height: 40px;
+    }
+    .specs-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+    }
+    .spec-tag {
+      background: var(--bg3); border: 1px solid var(--border);
+      color: var(--muted); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.5px; padding: 3px 8px; border-radius: 4px;
+    }
+    .product-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .price-col {}
+    .old-price { font-size: 12px; color: var(--muted); text-decoration: line-through; margin-bottom: 2px; }
+    .price-row { display: flex; align-items: center; gap: 8px; }
+    .curr-price { font-family: var(--display); font-size: 22px; font-weight: 700; color: var(--text); }
+    .disc-badge {
+      background: var(--red-dim); border: 1px solid rgba(220,53,69,0.3);
+      color: #f08088; font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 4px;
+    }
+    .add-btn {
+      background: var(--red); border: none; color: white;
+      width: 40px; height: 40px; border-radius: 10px;
+      font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.2s, box-shadow 0.2s;
+      flex-shrink: 0;
+    }
+    .add-btn:hover { opacity: 0.85; box-shadow: 0 0 14px var(--red-glow); }
 
-        .price-info {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 80px;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      max-width: 1440px; margin: 0 auto;
+      padding: 50px 28px 30px;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+      margin-bottom: 0;
+    }
+    .footer-brand p { font-size: 13px; color: var(--muted); line-height: 1.8; max-width: 260px; margin-top: 14px; }
+    .footer-col h4 {
+      font-family: var(--display); font-size: 13px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block; text-decoration: none; color: var(--muted);
+      font-size: 13px; margin-bottom: 10px; transition: color 0.2s;
+    }
+    .footer-col a:hover { color: white; }
+    .footer-bottom {
+      max-width: 1440px; margin: 0 auto;
+      padding: 20px 28px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--muted);
+    }
 
-        .old-price {
-            text-decoration: line-through;
-            color: #999;
-            font-size: 12px;
-        }
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .hero-inner { animation: fadeUp 0.5s 0.1s both; }
+    .product-card:nth-child(1) { animation: fadeUp 0.4s 0.1s both; }
+    .product-card:nth-child(2) { animation: fadeUp 0.4s 0.18s both; }
+    .product-card:nth-child(3) { animation: fadeUp 0.4s 0.26s both; }
+    .product-card:nth-child(4) { animation: fadeUp 0.4s 0.12s both; }
+    .product-card:nth-child(5) { animation: fadeUp 0.4s 0.2s both; }
+    .product-card:nth-child(6) { animation: fadeUp 0.4s 0.28s both; }
 
-        .current-price-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .current-price {
-            font-size: 18px;
-            font-weight: bold;
-            color: #333;
-        }
-
-        .discount-badge {
-            background-color: #dc3545;
-            color: white;
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .cart-button {
-            width: 40px;
-            height: 40px;
-            border: 2px solid #ddd;
-            background-color: white;
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            transition: background-color 0.3s ease;
-        }
-
-        .cart-button:hover {
-            background-color: #f0f0f0;
-        }
-
-        
-        @media (max-width: 1200px) {
-            .products-container {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .products-container {
-                grid-template-columns: 1fr;
-            }
-        }
-
-    </style>
+    @media (max-width: 1100px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 700px)  { .products-grid { grid-template-columns: 1fr; } .hero-stats { display: none; } }
+  </style>
 </head>
 <body>
-    <nav class="nav-1">
-        <a>📍 find a store</a>
-        <a>⚙️ configure your Pc</a>
-        <button>％ discounts</button>
-        <button>🏷️ news</button>
-        <input type="text" placeholder="search...">
-        <div class="icon-buttons">
-            <button class="icon-btn">🔆</button>
-            <button class="icon-btn-2">
-                🙍‍♂️
-                <a href="https://setupgame.ma/sign-up/" target="_blank">
-                    <span class="tooltiptext">sign up</span>
-                </a> 
-            </button>
-            <button>
-                🛒
-                <a href="https://setupgame.ma/categorie-produit/setup-gamer-complet/" target="_blank">
-                    <span>Shop</span>
-                </a>
-            </button>
-        </div>
-    </nav>
 
-    <nav class="nav-2">
-        <a>Pc Gamer ⤵</a>
-        <a>Pc par jeux ⤵</a>
-        <a>Pc par secteur ⤵</a>
-        <a>Setup complete ⤵</a>
-        <a>Pc portables ⤵</a>
-        <a>Composants ⤵</a>
-        <a>Chaise & bureau ⤵</a>
-        <a>Moniteurs ⤵</a>
-        <a>Périphérique ⤵</a>
-    </nav>
-    <div class="products-container">
-        
-        <div class="product-card">
-            <button class="promo-badge">Promo</button>
-            <img src="setup-1.webp" class="product-image" alt="Gaming Setup">
-            
-            <div class="product-category">Setup Game</div>
-            <div class="product-title">SETUP GAMER R5 3400G/8Go/256Go + G242L E14 + HPG100</div>
-            
-            <div class="price-section">
-                <div class="price-info">
-                    <div class="old-price">4,549.00MAD</div>
-                    <div class="current-price-wrapper">
-                        <span class="current-price">4,349.00MAD</span>
-                        <span class="discount-badge">-4%</span>
-                    </div>
-                </div>
-                <button class="cart-button">🛒</button>
-            </div>
-        </div>
-        <div class="product-card">
-            <img src="setup-2.webp" class="product-image" alt="Gaming Setup">
-            
-            <div class="product-category">Setup Game</div>
-            <div class="product-title">SETUP GAMER R5 5600-RTX 5070 + 255XF + GK30</div>
-            
-            <div class="price-section">
-                <div class="price-info">
-                    <div class="current-price-wrapper">
-                        <span class="current-price">16,199.00MAD</span>
-                    </div>
-                </div>
-                <button class="cart-button">🛒</button>
-            </div>
-        </div>
-        <div class="product-card">
-            <button class="promo-badge">Promo</button>
-            <img src="setup-3.webp" class="product-image" alt="Gaming Setup">
-            
-            <div class="product-category">Setup Game</div>
-            <div class="product-title">MSI Thin 15 B13UC-3233XMA – Core i7 13th, RTX 3050, 16Go, 512Go</div>
-            
-            <div class="price-section">
-                <div class="price-info">
-                    <div class="old-price">10,499.00MAD</div>
-                    <div class="current-price-wrapper">
-                        <span class="current-price">9,299.00MAD</span>
-                        <span class="discount-badge">-11%</span>
-                    </div>
-                </div>
-                <button class="cart-button">🛒</button>
-            </div>
-        </div>
-        <div class="product-card">
-            <button class="promo-badge">Promo</button>
-            <img src="setup-4.webp" class="product-image" alt="Gaming Setup">
-            
-            <div class="product-category">Setup Game</div>
-            <div class="product-title">ASUS ROG Strix G15 G513RC-HF210 – Ryzen 7-6800H, RTX 3050, 16GB, 512GB</div>
-            
-            <div class="price-section">
-                <div class="price-info">
-                    <div class="old-price">12,999.00MAD</div>
-                    <div class="current-price-wrapper">
-                        <span class="current-price">11,699.00MAD</span>
-                        <span class="discount-badge">-10%</span>
-                    </div>
-                </div>
-                <button class="cart-button">🛒</button>
-            </div>
-        </div>
-        <div class="product-card">
-            <button class="promo-badge">Promo</button>
-            <img src="setup-5.webp" class="product-image" alt="Gaming Setup">
-            
-            <div class="product-category">Setup Game</div>
-            <div class="product-title">SETUP GAMER R5 5600/RTX5050/16Go/500Go + HP27IPS100 + HPG100</div>
-            
-            <div class="price-section">
-                <div class="price-info">
-                    <div class="old-price">10,049.00MAD</div>
-                    <div class="current-price-wrapper">
-                        <span class="current-price">8,549.00MAD</span>
-                        <span class="discount-badge">-15%</span>
-                    </div>
-                </div>
-                <button class="cart-button">🛒</button>
-            </div>
-        </div>
+  <div class="topbar">⚡ Livraison gratuite dès 1500 MAD &nbsp;·&nbsp; Configurez votre PC sur mesure &nbsp;·&nbsp; Garantie 2 ans incluse</div>
 
-        <div class="product-card">
-            <button class="promo-badge">Promo</button>
-            <img src="setup-1.webp" class="product-image" alt="Gaming Setup">
-            
-            <div class="product-category">Setup Game</div>
-            <div class="product-title">SETUP GAMER R5 5500-RTX 5050 + HP27IPS100 + HPG100</div>
-            
-            <div class="price-section">
-                <div class="price-info">
-                    <div class="old-price">9,449.00MAD</div>
-                    <div class="current-price-wrapper">
-                        <span class="current-price">8,649.00MAD</span>
-                        <span class="discount-badge">-8%</span>
-                    </div>
-                </div>
-                <button class="cart-button">🛒</button>
-            </div>
+  <!-- NAV 1 -->
+  <div class="nav-wrap">
+    <div class="nav-1">
+      <div class="brand">Setup<span>Game</span></div>
+      <a href="#" class="nav-chip">📍 Trouver un store</a>
+      <a href="#" class="nav-chip accent">⚙️ Config PC</a>
+      <a href="#" class="nav-chip accent">％ Promos</a>
+      <div class="search-wrap">
+        <span class="si">🔍</span>
+        <input type="text" placeholder="Rechercher setups, composants, périphériques...">
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn">🔆</button>
+        <a href="https://setupgame.ma/sign-up/" target="_blank" class="icon-btn">🙍</a>
+        <button class="cart-btn">🛒 PANIER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV 2 -->
+  <nav class="nav-2">
+    <div class="nav-2-inner">
+      <a href="#">PC Gamer ▾</a>
+      <a href="#">PC par Jeux ▾</a>
+      <a href="#">PC par Secteur ▾</a>
+      <a href="#">Setup Complet ▾</a>
+      <a href="#">PC Portables ▾</a>
+      <a href="#">Composants ▾</a>
+      <a href="#">Chaise & Bureau ▾</a>
+      <a href="#">Moniteurs ▾</a>
+      <a href="#">Périphériques ▾</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-tag">★ Nouveaux Setups Disponibles</div>
+        <div class="hero-title">DOMINEZ<br>LE <span>JEU</span></div>
+        <p class="hero-sub">Setups gaming complets, PC sur mesure et composants premium. Livrés au Maroc, configurés pour performer.</p>
+        <button class="hero-cta">VOIR LES SETUPS →</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">Produits</div>
         </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">2 ANS</div>
+          <div class="hero-stat-label">Garantie</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">24H</div>
+          <div class="hero-stat-label">Livraison</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="section">
+    <div class="section-hd">
+      <div class="section-hd-left">
+        <div class="section-hd-bar"></div>
+        <div>
+          <div class="section-hd-title">Setups & Configurations</div>
+          <div class="section-hd-sub">6 produits · Mis à jour récemment</div>
+        </div>
+      </div>
+      <button class="btn-outline">VOIR TOUT</button>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active">Tous</button>
+      <button class="filter-btn">PC Desktop</button>
+      <button class="filter-btn">PC Portables</button>
+      <button class="filter-btn">Setups Complets</button>
+      <button class="filter-btn">Promos</button>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="promo-badge">PROMO</span>
+          <button class="wishlist-btn">♡</button>
+          <img src="setup-1.webp" alt="Setup Gamer R5">
+        </div>
+        <div class="product-body">
+          <div class="product-cat">Setup Complet</div>
+          <div class="product-name">SETUP GAMER R5 3400G / 8Go / 256Go + G242L E14 + HPG100</div>
+          <div class="specs-row">
+            <span class="spec-tag">R5 3400G</span>
+            <span class="spec-tag">8 Go RAM</span>
+            <span class="spec-tag">256 Go SSD</span>
+            <span class="spec-tag">144Hz</span>
+          </div>
+          <div class="product-footer">
+            <div class="price-col">
+              <div class="old-price">4 549,00 MAD</div>
+              <div class="price-row">
+                <span class="curr-price">4 349,00 MAD</span>
+                <span class="disc-badge">-4%</span>
+              </div>
+            </div>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <button class="wishlist-btn">♡</button>
+          <img src="setup-2.webp" alt="Setup R5 5600 RTX 5070">
+        </div>
+        <div class="product-body">
+          <div class="product-cat">Setup Complet</div>
+          <div class="product-name">SETUP GAMER R5 5600 – RTX 5070 + 255XF + GK30</div>
+          <div class="specs-row">
+            <span class="spec-tag">R5 5600</span>
+            <span class="spec-tag">RTX 5070</span>
+            <span class="spec-tag">300Hz</span>
+            <span class="spec-tag">HDR</span>
+          </div>
+          <div class="product-footer">
+            <div class="price-col">
+              <div class="price-row">
+                <span class="curr-price">16 199,00 MAD</span>
+              </div>
+            </div>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="promo-badge">PROMO</span>
+          <button class="wishlist-btn">♡</button>
+          <img src="setup-3.webp" alt="MSI Thin 15">
+        </div>
+        <div class="product-body">
+          <div class="product-cat">PC Portable</div>
+          <div class="product-name">MSI Thin 15 B13UC – Core i7 13th, RTX 3050, 16 Go, 512 Go</div>
+          <div class="specs-row">
+            <span class="spec-tag">i7-13620H</span>
+            <span class="spec-tag">RTX 3050</span>
+            <span class="spec-tag">16 Go</span>
+            <span class="spec-tag">144Hz IPS</span>
+          </div>
+          <div class="product-footer">
+            <div class="price-col">
+              <div class="old-price">10 499,00 MAD</div>
+              <div class="price-row">
+                <span class="curr-price">9 299,00 MAD</span>
+                <span class="disc-badge">-11%</span>
+              </div>
+            </div>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="promo-badge">PROMO</span>
+          <button class="wishlist-btn">♡</button>
+          <img src="setup-4.webp" alt="ASUS ROG Strix G15">
+        </div>
+        <div class="product-body">
+          <div class="product-cat">PC Portable</div>
+          <div class="product-name">ASUS ROG Strix G15 – Ryzen 7 6800H, RTX 3050, 16 Go, 512 Go SSD</div>
+          <div class="specs-row">
+            <span class="spec-tag">R7 6800H</span>
+            <span class="spec-tag">RTX 3050</span>
+            <span class="spec-tag">16 Go</span>
+            <span class="spec-tag">ROG</span>
+          </div>
+          <div class="product-footer">
+            <div class="price-col">
+              <div class="old-price">12 999,00 MAD</div>
+              <div class="price-row">
+                <span class="curr-price">11 699,00 MAD</span>
+                <span class="disc-badge">-10%</span>
+              </div>
+            </div>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="promo-badge">PROMO</span>
+          <button class="wishlist-btn">♡</button>
+          <img src="setup-5.webp" alt="Setup R5 5600 RTX 5050">
+        </div>
+        <div class="product-body">
+          <div class="product-cat">Setup Complet</div>
+          <div class="product-name">SETUP GAMER R5 5600 / RTX 5050 / 16 Go / 500 Go + HP27IPS100 + HPG100</div>
+          <div class="specs-row">
+            <span class="spec-tag">R5 5600</span>
+            <span class="spec-tag">RTX 5050</span>
+            <span class="spec-tag">27" IPS</span>
+            <span class="spec-tag">100Hz</span>
+          </div>
+          <div class="product-footer">
+            <div class="price-col">
+              <div class="old-price">10 049,00 MAD</div>
+              <div class="price-row">
+                <span class="curr-price">8 549,00 MAD</span>
+                <span class="disc-badge">-15%</span>
+              </div>
+            </div>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="promo-badge">PROMO</span>
+          <button class="wishlist-btn">♡</button>
+          <img src="setup-1.webp" alt="Setup R5 5500 RTX 5050">
+        </div>
+        <div class="product-body">
+          <div class="product-cat">Setup Complet</div>
+          <div class="product-name">SETUP GAMER R5 5500 – RTX 5050 + HP27IPS100 + HPG100</div>
+          <div class="specs-row">
+            <span class="spec-tag">R5 5500</span>
+            <span class="spec-tag">RTX 5050</span>
+            <span class="spec-tag">27" IPS</span>
+            <span class="spec-tag">100Hz</span>
+          </div>
+          <div class="product-footer">
+            <div class="price-col">
+              <div class="old-price">9 449,00 MAD</div>
+              <div class="price-row">
+                <span class="curr-price">8 649,00 MAD</span>
+                <span class="disc-badge">-8%</span>
+              </div>
+            </div>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
 
     </div>
+  </div>
 
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div style="font-family:var(--display);font-size:22px;font-weight:700;color:white;letter-spacing:1px;">Setup<span style="color:var(--red)">Game</span></div>
+        <p>Votre destination gaming au Maroc. Setups sur mesure, composants premium, livrés chez vous.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produits</h4>
+        <a href="#">PC Gaming</a>
+        <a href="#">PC Portables</a>
+        <a href="#">Composants</a>
+        <a href="#">Périphériques</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Garantie</a>
+        <a href="#">Livraison</a>
+        <a href="#">SAV</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">📍 Casablanca, Maroc</a>
+        <a href="#">📞 +212 5XX-XXXXXX</a>
+        <a href="#">✉ contact@setupgame.ma</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 SetupGame. Tous droits réservés.</span>
+      <span>Fait avec ❤️ au Maroc 🇲🇦</span>
+    </div>
+  </footer>
+
+  <script>
+    // Filter button toggle
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+    // Wishlist toggle
+    document.querySelectorAll('.wishlist-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+        btn.style.color = btn.textContent === '♥' ? '#dc3545' : 'white';
+      });
+    });
+  </script>
 </body>
-
 </html>
